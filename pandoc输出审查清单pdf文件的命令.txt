@@ -1,0 +1,1 @@
+pandoc 大论文审查清单.md  -o file.pdf --pdf-engine="C:\texlive\2023\bin\windows\lualatex.exe" -V CJKmainfont="Microsoft YaHei"
