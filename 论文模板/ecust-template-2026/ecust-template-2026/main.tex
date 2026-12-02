@@ -1,0 +1,172 @@
+%!TEX program = xelatex
+
+% 打印选项：双面打印 twoside；单面打印 oneside
+% 模板选项：硕士论文 master；博士论文 doctor
+\documentclass[twoside, doctor, openany]{ecust_thesis}
+
+\usepackage{amssymb,amsfonts,amsmath,mathrsfs}
+\allowdisplaybreaks[4]
+
+% 公式编号使用中文括号
+\makeatletter
+\def\tagform@#1{\maketag@@@{（\ignorespaces#1\unskip\@@italiccorr）}}
+\makeatother
+
+\usepackage{bm}
+\usepackage{enumerate}
+\usepackage{multirow}
+\usepackage{algpseudocode}
+\usepackage{algorithmicx}
+\usepackage[chapter]{algorithm}
+\floatname{algorithm}{算法}
+\renewcommand{\listalgorithmname}{算法索引}
+\usepackage[list=off]{bicaption}
+\usepackage{longtable}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage[figuresright]{rotating}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{CJKulem}
+\usepackage[utf8x]{inputenc}
+\usepackage{textcomp}
+\usepackage{dsfont}
+\usepackage{pifont}
+\urlstyle{same}
+\usepackage[]{acro}
+\acsetup{%
+    make-links,%
+    use-id-as-short,%
+    list/display = all,
+    list/name = 缩略词表,
+}
+\usepackage{pdfpages}
+\usepackage{xurl}
+\usepackage{bookmark}
+\hypersetup{hidelinks}
+\usepackage{paralist}
+\let\itemize\compactitem
+\let\enditemize\endcompactitem
+\let\enumerate\compactenum
+\let\endenumerate\endcompactenum
+\let\description\compactdesc
+\let\enddescription\endcompactdesc
+\setdefaultleftmargin{2em}{2em}{1em}{1em}{1em}{1em}
+\usepackage{titlesec}
+\raggedbottom
+
+\counterwithout{footnote}{chapter}
+\interdisplaylinepenalty=2500
+\hyphenpenalty=5000
+\tolerance=1200
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\newcommand{\revision}[1]{\textcolor{red}{#1}}
+
+% 插图索引和表格索引的条目格式
+\titlecontents{figure}[0.05em]{\songti \zihao{-4}}
+    {\thecontentslabel\quad}{}
+    {\hspace{.5em}\titlerule*{.}\contentspage}
+\titlecontents{table}[0.05em]{\songti \zihao{-4}}
+    {\thecontentslabel\quad}{}
+    {\hspace{.5em}\titlerule*{.}\contentspage}
+
+\renewcommand{\listfigurename}{插图}
+\renewcommand{\listtablename}{表格}
+
+\makeatletter
+\renewcommand\listoffigures{%
+  \if@twocolumn\@restonecoltrue\onecolumn\else\@restonecolfalse\fi
+  \chapter*{\songti\bfseries\zihao{4}\listfigurename}%
+  \@mkboth{\MakeUppercase\listfigurename}{\MakeUppercase\listfigurename}%
+  \@starttoc{lof}%
+  \if@restonecol\twocolumn\fi
+}
+\renewcommand\listoftables{%
+  \if@twocolumn\@restonecoltrue\onecolumn\else\@restonecolfalse\fi
+  \chapter*{\songti\bfseries\zihao{4}\listtablename}%
+  \@mkboth{\MakeUppercase\listtablename}{\MakeUppercase\listtablename}%
+  \@starttoc{lot}%
+  \if@restonecol\twocolumn\fi
+}
+\makeatother
+
+% 论文信息：请按实际情况填写
+\classification{（中图分类号）}
+\UDC{（UDC）}
+\school{华东理工大学}
+\degree{博士学位}
+\title{论文中文题目}
+\vtitle{论文中文题目}
+\author{作者姓名}
+\advisor{导师姓名、专业技术职务、学位}
+\advisorinstitute{导师单位}
+\major{学科专业}
+\institute{学院名称}
+\chairman{答辩委员会主席}
+\defenddate{20XX年X月}
+
+\englishtitle{English Title of Thesis}
+\englishauthor{Author Name}
+\englishadvisor{Supervisor Name}
+\englishinstitute{Institute Name}
+\englishchairman{Chair of Thesis Committee}
+\englishdegree{Doctor of Philosophy}
+\englishmajor{Major}
+\englishschool{East China University of Science and Technology}
+\englishdate{Month 20XX}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 封面与声明页
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 封面、学位论文扉页、提交要求、授权声明、作者声明等页面建议使用学校官方
+% Word/PDF 模板生成后插入。模板中不默认插入，使用时取消下面示例注释即可。
+% \includepdf[pages=-]{chapters/cover.pdf}
+% \includepdf[pages=-]{chapters/declaration.pdf}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 前置部分
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\frontmatter
+
+\include{chapters/abstract}
+
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\listoftables
+\include{chapters/acronym_list}
+\include{chapters/symbol_list}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 正主体部分
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mainmatter
+
+\include{chapters/chapter1}
+\include{chapters/chapter2}
+\include{chapters/conclusion}
+
+\bibliography{reference/references}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% 后置部分
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+\renewcommand\theequation{\Alph{chapter}--\arabic{equation}}
+\renewcommand\thefigure{\Alph{chapter}--\arabic{figure}}
+\renewcommand\thetable{\Alph{chapter}--\arabic{table}}
+
+\backmatter
+\include{chapters/thanks}
+\include{chapters/publications}
+
+\end{document}
